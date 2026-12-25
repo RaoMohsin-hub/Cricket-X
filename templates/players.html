@@ -1,0 +1,85 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    PLAYERS STATS
+{% endblock %}
+
+{% block main %}
+
+    <section class="page-heading">
+        <span class="eyebrow">STATS</span>
+        <h1>CHECK PLAYERS STATS</h1>
+    </section>
+
+    <form method="get" class="search-bar">
+        <input
+            type="text"
+            name="name"
+            list="players-list"
+            value="{{ name or '' }}"
+            placeholder="Search player..."
+            autocomplete="off"
+        >
+
+        <button class="button primary" type="submit">
+            Submit
+        </button>
+
+        <datalist id="players-list">
+            {% for player in players %}
+                <option value="{{ player }}">
+            {% endfor %}
+        </datalist>
+    </form>
+
+    {% if message %}
+        <div class="notice warning">
+            {{ message }}
+        </div>
+    {% endif %}
+
+    {% if m %}
+        <div class="notice">
+            {{ m }}
+        </div>
+    {% endif %}
+
+    {% if result %}
+
+        <section class="section-head">
+            <h2>{{ name }} STATS</h2>
+        </section>
+
+        <div class="comparison-table-wrap">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Runs</th>
+                        <th>Balls Faced</th>
+                        <th>Fours</th>
+                        <th>Sixes</th>
+                        <th>Wickets</th>
+                        <th>Strike Rate</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for n, runs, b, f, s, w, s_T in result %}
+                        <tr>
+                            <td>{{ n }}</td>
+                            <td>{{ runs }}</td>
+                            <td>{{ b }}</td>
+                            <td>{{ f }}</td>
+                            <td>{{ s }}</td>
+                            <td>{{ w }}</td>
+                            <td>{{ s_T }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    {% endif %}
+
+{% endblock %}

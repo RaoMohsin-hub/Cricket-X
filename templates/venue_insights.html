@@ -1,0 +1,90 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    VENUE INSIGHTS
+{% endblock %}
+
+{% block main %}
+
+<section class="page-heading">
+    <span class="eyebrow">INSIGHTS</span>
+    <h1>VENUE INSIGHTS</h1>
+</section>
+
+<form method="get" class="search-bar">
+
+    <input
+        autocomplete="off"
+        autofocus
+        type="text"
+        name="name"
+        list="venue-list"
+        value="{{ name or '' }}"
+        placeholder="Search venue..."
+    >
+
+    <button class="button primary" type="submit">
+        Search
+    </button>
+
+    <datalist id="venue-list">
+        {% for venue in venues %}
+            <option value="{{ venue }}">
+        {% endfor %}
+    </datalist>
+
+</form>
+
+{% if m %}
+    <div class="notice warning">
+        {{ m }}
+    </div>
+{% endif %}
+
+{% if result %}
+
+<section class="comparison-result">
+
+    <div class="compare-title">
+        <h2>{{ name }} — Venue Insights</h2>
+    </div>
+
+    <div class="comparison-table-wrap">
+
+        <table class="comparison-table">
+
+            <thead>
+                <tr>
+                    <th>Venue Name</th>
+                    <th>Total Matches</th>
+                    <th>Batting First Wins</th>
+                    <th>Batting Second Wins</th>
+                    <th>No Result / Tied</th>
+                    <th>Batting First %</th>
+                    <th>Batting Second %</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for v_n, T_m, b_f, b_s, n_r_t, b_p, b_s_p in result %}
+                    <tr>
+                        <td>{{ v_n }}</td>
+                        <td>{{ T_m }}</td>
+                        <td>{{ b_f }}</td>
+                        <td>{{ b_s }}</td>
+                        <td>{{ n_r_t }}</td>
+                        <td>{{ b_p }}%</td>
+                        <td>{{ b_s_p }}%</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+{% endblock %}

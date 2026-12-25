@@ -1,0 +1,87 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    COMPARE
+{% endblock %}
+
+{% block main %}
+
+    <section class="page-heading">
+        <span class="eyebrow">HEAD TO HEAD</span>
+        <h1>Compare Teams</h1>
+    </section>
+
+    <form method="get" class="compare-form">
+        <label>
+            First Team
+            <input
+                autocomplete="off"
+                autofocus
+                type="text"
+                name="name"
+                list="teams-list"
+                value="{{ name or '' }}"
+                placeholder="Team 1..."
+            >
+        </label>
+
+        <span class="versus">VS</span>
+
+        <label>
+            Second Team
+            <input
+                autocomplete="off"
+                type="text"
+                name="name_2"
+                list="teams-list"
+                value="{{ name_2 or '' }}"
+                placeholder="Team 2..."
+            >
+        </label>
+
+        <button class="button primary" type="submit">
+            Compare
+        </button>
+
+        <datalist id="teams-list">
+            {% for team in teams %}
+                <option value="{{ team }}">
+            {% endfor %}
+        </datalist>
+    </form>
+
+    {% if m %}
+        <div class="notice">{{ m }}</div>
+    {% endif %}
+
+    {% if result %}
+        <section class="comparison-result">
+            <div class="compare-title">
+                <h2>Head to Head: {{ name }} vs {{ name_2 }}</h2>
+            </div>
+
+            <div class="comparison-table-wrap">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Total Matches</th>
+                            <th>{{ name }}</th>
+                            <th>{{ name_2 }}</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for T_m, T1, T2 in result %}
+                            <tr>
+                                <td>{{ T_m }}</td>
+                                <td>{{ T1 }}</td>
+                                <td>{{ T2 }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    {% endif %}
+
+{% endblock %}

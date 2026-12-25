@@ -1,0 +1,69 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    LEADERBOARD
+{% endblock %}
+
+{% block main %}
+
+<section class="page-heading">
+    <span class="eyebrow">LEADERBOARD</span>
+    <h1>Season Leaderboard</h1>
+</section>
+
+<form method="get" class="search-bar">
+
+    <select name="text">
+        {% for s in seasons %}
+            <option value="{{ s }}"
+                {% if s|string == year|string %}selected{% endif %}>
+                {{ s }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <button class="button primary" type="submit">
+        Show Leaderboard
+    </button>
+
+</form>
+
+{% if result %}
+
+<section class="comparison-result">
+
+    <div class="compare-title">
+        <h2>Top 10 Run Scorers — {{ year }}</h2>
+    </div>
+
+    <div class="comparison-table-wrap">
+
+        <table class="comparison-table">
+
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Player Name</th>
+                    <th>Runs</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for n, runs in result %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ n }}</td>
+                        <td>{{ runs }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+{% endblock %}
